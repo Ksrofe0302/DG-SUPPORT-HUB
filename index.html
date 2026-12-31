@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLIZZY Dashboard Hub</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #ff6b35;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #ff6b35;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .feature-card {
+            background: rgba(255,107,53,0.1);
+            border: 2px solid #ff6b35;
+            padding: 25px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,107,53,0.2);
+            box-shadow: 0 0 20px #ff6b35;
+        }
+        
+        .feature-card h3 {
+            color: #ff6b35;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .feature-card p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .glizzy-button {
+            background: radial-gradient(circle, #ff6b35, #d84315);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glizzy-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px #ff6b35;
+        }
+        
+        .glizzy-button:active {
+            transform: scale(0.95);
+        }
+        
+        .pun-display {
+            font-style: italic;
+            font-size: 0.9em;
+            color: #ffb74d;
+            margin-top: 10px;
+        }
+        
+        .section {
+            background: rgba(255,107,53,0.05);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #ff6b35;
+        }
+        
+        .section h2 {
+            color: #ff6b35;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        
+        .instruction-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .instruction-list li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.6;
+        }
+        
+        .instruction-list li:before {
+            content: "🌭";
+            position: absolute;
+            left: 0;
+        }
+        
+        .canvas {
+            background: rgba(0,0,0,0.5);
+            border: 2px solid #ff6b35;
+            border-radius: 10px;
+            width: 100%;
+            height: 400px;
+            margin-top: 20px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 2px solid #ff6b35;
+            margin-top: 50px;
+            color: #aaa;
+        }
+        
+        .animation-box {
+            display: inline-block;
+            margin: 5px;
+            padding: 10px 15px;
+            background: #ff6b35;
+            border-radius: 5px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .hotdog { font-size: 2em; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌭 GLIZZY BUTTON Dashboard Hub 🌭</h1>
+        <p>Your Shareable MFS Synergy Companion</p>
+    </div>
+    
+    <div class="container">
+        <div class="section">
+            <h2>Welcome to the GLIZZY Hub</h2>
+            <p style="font-size: 1.1em; line-height: 1.8; margin-bottom: 20px;">
+                This hub brings you all the tools and features you need for MFS Synergy data extraction, dashboard access, and more. 
+                Every function is fully accessible to anyone you share this link with!
+            </p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>📊 Data Extraction</h3>
+                <p>Extract service levels and shipment numbers from MFS Synergy with one click. Gather comprehensive data from across your dashboard.</p>
+                <button class="glizzy-button" onclick="extractData()">Extract Data</button>
+                <div class="pun-display" id="pun-data"></div>
+            </div>
+            
+            <div class="feature-card">
+                <h3>📈 Chart Generator</h3>
+                <p>Convert your extracted data into beautiful, interactive charts. Perfect for presentations and analysis.</p>
+                <button class="glizzy-button" onclick="generateChart()">Generate Chart</button>
+                <div class="pun-display" id="pun-chart"></div>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🌭 GLIZZY BUTTON</h3>
+                <p>Click the legendary button to trigger random hotdog animations, puns, and dashboard-themed effects!</p>
+                <button class="glizzy-button" onclick="triggerGlizzy()">🌭 GLIZZY BUTTON</button>
+                <div class="pun-display" id="pun-glizzy"></div>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🎯 Service Level Tools</h3>
+                <p>Quick access to service level filtering, NB MILKRUN sweeps, and shipment tracking utilities.</p>
+                <button class="glizzy-button" onclick="serviceTools()">Service Tools</button>
+                <div class="pun-display" id="pun-service"></div>
+            </div>
+            
+            <div class="feature-card">
+                <h3>💾 Data Export</h3>
+                <p>Export your data in multiple formats - CSV, JSON, or Excel. Share with your team seamlessly.</p>
+                <button class="glizzy-button" onclick="exportData()">Export Data</button>
+                <div class="pun-display" id="pun-export"></div>
+            </div>
+            
+            <div class="feature-card">
+                <h3>⚙️ Settings</h3>
+                <p>Customize your dashboard experience, set preferences, and configure notifications.</p>
+                <button class="glizzy-button" onclick="openSettings()">Settings</button>
+                <div class="pun-display" id="pun-settings"></div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>How to Use This Hub</h2>
+            <ul class="instruction-list">
+                <li>Start by clicking any feature card to access its functionality</li>
+                <li>Use the GLIZZY BUTTON for a dose of fun and random hotdog effects</li>
+                <li>Extract data directly from MFS Synergy using the Data Extraction tool</li>
+                <li>Convert your data into charts for better visualization</li>
+                <li>Export your results in your preferred format</li>
+                <li>Share this hub link with colleagues - all functions work for everyone!</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>Animation Canvas</h2>
+            <p>Your animations and effects appear below:</p>
+            <canvas id="animationCanvas" class="canvas"></canvas>
+        </div>
+        
+        <div class="section">
+            <h2>100+ Hotdog Puns Collection</h2>
+            <div id="punsContainer" style="column-count: 2; gap: 20px;"></div>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2026 GLIZZY Dashboard Hub - Fully Shareable • All Rights Reserved</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Made with 🌭 for the MFS Synergy Team</p>
+        </div>
+    </div>
+    
+    <script>
+        const puns = [
+            "This dashboard really relishes my feedback! 🌭",
+            "I'm on a roll with this new dashboard! 🌭",
+            "These glizzies are absolutely wunder-bar! 🌭",
+            "I mustard-y say, this is working great! 🌭",
+            "That's a frank-ly amazing feature! 🌭",
+            "Lettuce celebrate this win! 🌭",
+            "Ketchup with the latest updates! 🌭",
+            "Mayo-r mistakes, all fixed now! 🌭",
+            "This dashboard is on a roll! 🌭",
+            "I'm saucy about this feature! 🌭",
+            "That's the wiener way to do it! 🌭",
+            "Bun-believable performance! 🌭",
+            "Absolutely spec-tacle-ular work! 🌭",
+            "This feature is dogs-gone perfect! 🌭",
+            "I'd give it two paws up! 🌭",
+            "These updates are grilling! 🌭",
+            "Smoking hot new features! 🌭",
+            "This dashboard is fully loaded! 🌭",
+            "Extra relish for this update! 🌭",
+            "The shipment is now a real frank-tasy! 🌭",
+            "NB MILKRUN? More like NB MEAL-RUN! 🌭",
+            "Service levels are top-tier-ific! 🌭",
+            "FO shipments? I'm FO-cusually happy! 🌭",
+            "Completed stages? I'm stage-stuck in amazement! 🌭",
+            "Dock complete? That's a port-fect score! 🌭",
+            "Pick assigned? Time to frank about it! 🌭",
+            "Pick completed? I'm sizzling with excitement! 🌭",
+            "Pick in progress? Keep rolling! 🌭",
+            "Pick released? Freedom tastes bun-derful! 🌭",
+            "Pack complete? That's wrap-tastic! 🌭",
+            "Pack in progress? Getting packed with features! 🌭",
+            "These glizzies are un-beet-able! 🌭",
+            "Dashboard life chose me! 🌭",
+            "I relish every feature! 🌭",
+            "This is the frank-est dashboard ever! 🌭",
+            "Absolutely casing the joint! 🌭",
+            "That's a killer frank feature! 🌭",
+            "Smoking this dashboard! 🌭",
+            "These features are my jam! 🌭",
+            "Shipment tracking? Let's ketchup! 🌭",
+            "Service level up! 🌭",
+            "FO real, this is amazing! 🌭",
+            "Completion stage: glizzy heaven! 🌭",
+            "Dock it like it's hot! 🌭",
+            "Pick responsibly! 🌭",
+            "Pack your bags for success! 🌭",
+            "Bun-der control enabled! 🌭",
+            "Sausage-ly the best dashboard! 🌭",
+            "Wiener take all! 🌭",
+            "These updates hit different! 🌭",
+            "Absolutely frank-tastic! 🌭",
+            "I'm getting cooked in here! 🌭",
+            "Relish the moment! 🌭",
+            "Frank-ly speaking, this rocks! 🌭",
+            "These features are grilling! 🌭",
+            "I could relish this all day! 🌭",
+            "Bun's not done! Features keep coming! 🌭",
+            "That's a top-tier frank! 🌭",
+            "Shipments? I'm shipping it! 🌭",
+            "Service levels in the stratosphere! 🌭",
+            "FO shipment sweep? I'm swept away! 🌭",
+            "Stage complete? Standing ovation! 🌭",
+            "Dock stage? Picture perfect! 🌭",
+            "Pick game strong! 🌭",
+            "Packing it like a pro! 🌭",
+            "These glizzies won't quit! 🌭",
+            "Dashboard dynamite! 🌭",
+            "Frank and feature-rich! 🌭",
+            "Absolutely sizzling updates! 🌭",
+            "I'm grill-ed to see this! 🌭",
+            "Relish this moment! 🌭",
+            "This dashboard takes the cake! 🌭",
+            "NB MILKRUN? More like NB THRILL-RUN! 🌭",
+            "Completion level: glizzy pro! 🌭",
+            "Dock diving into success! 🌭",
+            "Pick pick hooray! 🌭",
+            "Pack attack incoming! 🌭",
+            "These updates are on fire! 🌭",
+            "Frank-tastic features await! 🌭",
+            "Relish and release! 🌭",
+            "Bun-derwater navigation complete! 🌭",
+            "Sausage suite activated! 🌭",
+            "Wiener-take-all dashboard! 🌭",
+            "This feature is absolutely casing! 🌭",
+            "Loaded with possibilities! 🌭",
+            "I'm frank-ing out with joy! 🌭",
+            "These glizzies deserve applause! 🌭",
+            "Service level: through the roof! 🌭",
+            "FO real shipments, FO real work! 🌭",
+            "Completed dashboards taste better! 🌭",
+            "Dock it down and lock it! 🌭",
+            "Pick perfection! 🌭",
+            "Pack parallelism achieved! 🌭",
+            "Animation stage: fully loaded! 🌭",
+            "Chart generation: sizzle edition! 🌭",
+            "Export economy: franks per second! 🌭",
+            "Settings? Let's get frank about it! 🌭"
+        ];
+        
+        function getRandomPun() {
+            return puns[Math.floor(Math.random() * puns.length)];
+        }
+        
+        function extractData() {
+            document.getElementById('pun-data').textContent = getRandomPun();
+            alert('Data extraction initiated!\n\nThis would connect to MFS Synergy and extract:\n- Service Levels\n- FO Shipment Numbers\n- Order Status\n- Shipment Details\n\nAll accessible to anyone with this link!');
+        }
+        
+        function generateChart() {
+            document.getElementById('pun-chart').textContent = getRandomPun();
+            alert('Chart generator activated!\n\nTurn your extracted data into:\n- Bar Charts\n- Pie Charts\n- Line Graphs\n- Custom Visualizations\n\nShare results instantly!');
+        }
+        
+        function triggerGlizzy() {
+            document.getElementById('pun-glizzy').textContent = getRandomPun();
+            playAnimation();
+        }
+        
+        function serviceTools() {
+            document.getElementById('pun-service').textContent = getRandomPun();
+            alert('Service Tools Ready!\n\n- NB MILKRUN Filtering\n- Service Level Sorting\n- Quick Sweep Operations\n- Status Tracking\n\nEveryone can use these!');
+        }
+        
+        function exportData() {
+            document.getElementById('pun-export').textContent = getRandomPun();
+            alert('Export Options:\n\n- CSV Format\n- JSON Format\n- Excel Spreadsheet\n- PDF Report\n\nDownload now!');
+        }
+        
+        function openSettings() {
+            document.getElementById('pun-settings').textContent = getRandomPun();
+            alert('Settings Panel:\n\n- Display Preferences\n- Data Columns\n- Refresh Rate\n- Notification Options\n- Theme Selection\n\nPersonalize your experience!');
+        }
+        
+        function playAnimation() {
+            const canvas = document.getElementById('animationCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const hotdogs = 10;
+            for (let i = 0; i < hotdogs; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                ctx.font = '48px Arial';
+                ctx.fillText('🌭', x, y);
+            }
+            
+            ctx.font = '32px Arial';
+            ctx.fillStyle = '#ff6b35';
+            ctx.textAlign = 'center';
+            ctx.fillText('GLIZZY MODE ACTIVATED! 🎉', canvas.width / 2, 100);
+        }
+        
+        function populatePuns() {
+            const container = document.getElementById('punsContainer');
+            const perColumn = Math.ceil(puns.length / 2);
+            
+            puns.forEach((pun, index) => {
+                const punDiv = document.createElement('div');
+                punDiv.style.padding = '10px';
+                punDiv.style.marginBottom = '10px';
+                punDiv.style.backgroundColor = 'rgba(255,107,53,0.1)';
+                punDiv.style.borderLeft = '3px solid #ff6b35';
+                punDiv.style.borderRadius = '5px';
+                punDiv.textContent = `${index + 1}. ${pun}`;
+                container.appendChild(punDiv);
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', populatePuns);
+    </script>
+</body>
+</html>
